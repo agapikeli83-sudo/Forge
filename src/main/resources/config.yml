@@ -1,0 +1,216 @@
+config-version: 7
+
+# Ability cooldowns in seconds
+cooldowns:
+  SHOCKWAVE: 8
+  LIGHTNING: 6
+  BLINK: 3
+  FIREBALL: 2
+  FREEZE: 10
+  HEAL: 30
+  LAUNCH: 5
+  SLAM: 12
+  PULL: 10
+  BEAM: 8
+  BARRIER: 30
+  VOLLEY: 9
+  GRAPPLE: 4
+  VAMPIRE: 14
+  STORMCALL: 16
+  QUAKE: 14
+  TIMESTOP: 40
+  DASH: 5
+  SMITE: 12
+  RAGE: 45
+  WOLVES: 35
+  SKYFALL: 20
+  NOVA: 12
+
+# Event mob buffs (apply to every mob in every event)
+mobs:
+  health-mult: 2.2      # also +10% per extra player online (up to +60%)
+  damage-mult: 1.8      # all event mob / arrow / TNT / fireball damage to players
+  armor-pierce: 0.35    # extra damage that ignores armor, as a fraction of the hit
+  speed-bonus: 0.18
+  armor: 8
+  follow-range: 48
+  gear: true            # armored mobs get enchanted iron/diamond/netherite
+
+events:
+  default-seconds: 180
+  lightning-damage: 24        # real lightning damage (12 hearts) for storm, skystrike and bosses
+  true-damage-fraction: 0.55  # share of hazard damage that ignores armor
+  damage-mult: 1.0            # global multiplier for hazard damage
+  lootrain:
+    # one roll per player every 4 seconds
+    drop-chance: 0.28
+    rare-chance: 0.005
+    drops:
+      - IRON_INGOT:2
+      - GOLD_INGOT:1
+      - COAL:3
+      - EMERALD:1
+      - COOKED_BEEF:3
+      - EXPERIENCE_BOTTLE:2
+    rare-drops:
+      - DIAMOND:1
+      - GOLDEN_APPLE:1
+
+# Lag protection
+lag:
+  max-event-mobs: 180         # hard cap across all running events
+  pause-below-tps: 12         # new spawns pause under this TPS
+  emergency-tps: 10           # under this, half the event mobs are removed
+  item-despawn-seconds: 90    # event drops, arrows, TNT and fireballs are cleaned up
+
+# Random events on a timer (toggle in game with /forge auto on|off)
+auto-events:
+  enabled: false
+  interval-minutes: 30
+  duration-seconds: 180
+  pool: [meteor, storm, lootrain, goblins, undead, skeletons, spiders, raiders, phantoms, wolves, tntrain, arrowrain, icestorm, earthquake, lottery, treasure, hill, pinata, bloodmoon, titan, blazeking, frostlord]
+
+# Free plain diamond kit (no enchants) for players under N minutes of playtime
+starter:
+  enabled: true
+  minutes: 80
+  give-on-first-join: true
+  kit: starter
+
+# Rewards (nerfed + balanced). "ITEM:amount[-max]@chance%", "forge:item_id:amount@chance%" or "custom@chance%"
+rewards:
+  mobdrop:
+    - IRON_INGOT:1@30
+    - GOLD_INGOT:1@12
+    - EMERALD:1@6
+    - DIAMOND:1@0.5
+  small:
+    - IRON_INGOT:2-4@100
+    - GOLD_INGOT:1-2@50
+    - EMERALD:1-2@30
+    - EXPERIENCE_BOTTLE:2-4@70
+    - DIAMOND:1@5
+  medium:
+    - DIAMOND:1@50
+    - GOLDEN_APPLE:1@25
+    - EMERALD:2-3@40
+    - EXPERIENCE_BOTTLE:4-8@70
+    - NETHERITE_SCRAP:1@3
+    - custom@0.5
+  big:
+    - DIAMOND:2-4@100
+    - GOLDEN_APPLE:1-2@60
+    - EXPERIENCE_BOTTLE:8-12@100
+    - NETHERITE_SCRAP:1@15
+    - TOTEM_OF_UNDYING:1@3
+    - ENCHANTED_GOLDEN_APPLE:1@1.5
+    - custom@2
+  boss:
+    - DIAMOND:3-6@100
+    - NETHERITE_SCRAP:1-2@45
+    - NETHERITE_INGOT:1@8
+    - ENCHANTED_GOLDEN_APPLE:1@5
+    - TOTEM_OF_UNDYING:1@8
+    - EXPERIENCE_BOTTLE:12-20@100
+    - custom@5
+
+# Kits: "item_id:amount" (AdminForge item) or "MATERIAL:amount" (vanilla)
+kits:
+  warrior:
+    - godblade:1
+    - titan_helmet:1
+    - titan_chestplate:1
+    - titan_leggings:1
+    - titan_boots:1
+    - GOLDEN_APPLE:64
+  archer:
+    - void_bow:1
+    - ARROW:64
+    - phantom_helmet:1
+    - phantom_chestplate:1
+    - phantom_leggings:1
+    - phantom_boots:1
+    - leap_feather:1
+  mage:
+    - dragon_staff:1
+    - phase_rod:1
+    - frostbrand:1
+    - life_stone:1
+    - thunder_axe:1
+    - GOLDEN_APPLE:32
+  miner:
+    - god_pickaxe:1
+    - god_shovel:1
+    - titan_helmet:1
+    - COOKED_BEEF:64
+  storm:
+    - storm_crossbow:1
+    - meteor_hammer:1
+    - aegis:1
+    - seraph_wings:1
+    - ARROW:64
+    - FIREWORK_ROCKET:32
+  assassin:
+    - phantom_dagger:1
+    - grapple_hook:1
+    - leap_feather:1
+    - phantom_helmet:1
+    - phantom_chestplate:1
+    - phantom_leggings:1
+    - phantom_boots:1
+    - ENDER_PEARL:16
+    - COOKED_BEEF:32
+  berserker:
+    - berserker_axe:1
+    - earthshaker:1
+    - titan_helmet:1
+    - titan_chestplate:1
+    - titan_leggings:1
+    - titan_boots:1
+    - GOLDEN_APPLE:32
+  summoner:
+    - beast_horn:1
+    - chrono_clock:1
+    - life_stone:1
+    - void_gauntlet:1
+    - aegis:1
+    - GOLDEN_APPLE:16
+  vampire:
+    - blood_chalice:1
+    - soul_reaper:1
+    - phantom_helmet:1
+    - phantom_chestplate:1
+    - phantom_leggings:1
+    - phantom_boots:1
+    - GOLDEN_APPLE:16
+  skyknight:
+    - judgement:1
+    - skyfall_quiver:1
+    - void_bow:1
+    - seraph_wings:1
+    - leap_feather:1
+    - ARROW:64
+    - FIREWORK_ROCKET:64
+  stormcaller:
+    - storm_caller:1
+    - thunder_axe:1
+    - storm_crossbow:1
+    - aegis:1
+    - ARROW:64
+  pyromancer:
+    - inferno_orb:1
+    - dragon_staff:1
+    - meteor_hammer:1
+    - sun_scepter:1
+    - GOLDEN_APPLE:16
+  starter:
+    - DIAMOND_SWORD:1
+    - DIAMOND_AXE:1
+    - DIAMOND_PICKAXE:1
+    - DIAMOND_SHOVEL:1
+    - DIAMOND_HELMET:1
+    - DIAMOND_CHESTPLATE:1
+    - DIAMOND_LEGGINGS:1
+    - DIAMOND_BOOTS:1
+    - SHIELD:1
+    - COOKED_BEEF:32

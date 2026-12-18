@@ -1,0 +1,3 @@
+#!/bin/sh
+# Needs JDK 21 + Maven. Jar ends up in target/
+mvn -B package

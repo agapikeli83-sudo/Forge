@@ -1,0 +1,20 @@
+name: AdminForge
+version: 5.0.1
+main: me.adminforge.AdminForge
+api-version: '1.21'
+description: Admin-only OP items, kits, custom enchants, abilities and 50 events.
+commands:
+  forge:
+    description: AdminForge main command
+    aliases: [af, adminforge]
+    permission: adminforge.admin
+  starter:
+    description: Claim the free starter kit (new players only)
+    permission: adminforge.starter
+permissions:
+  adminforge.admin:
+    description: Use all AdminForge commands and the GUI
+    default: op
+  adminforge.starter:
+    description: Claim the starter kit
+    default: true
